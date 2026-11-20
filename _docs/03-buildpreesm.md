@@ -23,15 +23,13 @@ Updated the 26.01.2024 by [H. Miomandre](mailto:hugo.miomandre@insa-rennes.fr)
 
 ### Install Java  
 
-Preesm requires the Eclipse environment, which runs on the Java platform. If you do not have Java yet, the Eclipse IDE will provide it. Otherwise, make sure the to have the version 21 Java.
-
-Latter Java versions have not been tested.
+Preesm requires the Eclipse environment, which runs on the Java platform. If you do not have Java yet, the Eclipse IDE will provide it. Otherwise, make sure the to have Java 25.
 
 ### Eclipse
 
 Eclipse is an extensible platform programmed in Java that allows developers to write their own IDE (Integrated Development Environment).
 
-You can download and run the Eclipse installer here: [https://www.eclipse.org/downloads/packages/installer](https://www.eclipse.org/downloads/packages/installer). As of writing, the latest version (2025-03) works without issues. During installation, choose **"Eclipse IDE for RCP and RAP Developers"** package to develop in Preesm and make sure to select **Java 21** as the java VM (either from your existing installed Java environment or provided by the installer). Install Eclipse in a folder where you have write access.
+You can download and run the Eclipse installer here: [https://www.eclipse.org/downloads/packages/installer](https://www.eclipse.org/downloads/packages/installer). As of writing, the latest version (2026-09) works without issues. During installation, choose **"Eclipse IDE for RCP and RAP Developers"** package to develop in Preesm and make sure to select **Java 25** as the java VM (either from your existing installed Java environment or provided by the installer). Install Eclipse in a folder where you have write access.
 
 Run Eclipse by clicking on the eclipse file, you need to choose a workspace, i.e. a directory where the metadata of and/or your projects will be stored.
 
@@ -39,14 +37,13 @@ Run Eclipse by clicking on the eclipse file, you need to choose a workspace, i.e
 
 In Eclipse:
 
-1.  Go to "Help > Eclipse Marketplace...";
-2.  From the marketplace, install **Checkstyle Plug-in**, and the **SonarQube** Eclipse plug-in.
+1.  If you intend to contribute, go to "Help > Eclipse Marketplace..." and install **Checkstyle Plug-in**, and the **SonarQube** Eclipse plug-in.
 No need to restart Eclispe when prompted.
-3.  Go to "Help > Install New Software...";
-4.  In "Work with:", choose the first Eclipse address: `2024-12 - https://download.eclipse.org/releases/2024-12/` from the drop-down menu.
-5.  Look for Modeling -> **EMF - Eclipse Modeling Framework Xcore SDK** (search for "xcore") Modeling -> **Xtext Complete SDK**, and Programming Languages -> **Xtend IDE** (search for "xtend").
+2.  Go to "Help > Install New Software...";
+3.  In "Work with:", choose the first Eclipse address: `2026-09 - https://download.eclipse.org/releases/2026-09/` from the drop-down menu.
+4.  Look for Modeling -> **EMF - Eclipse Modeling Framework Xcore SDK** (search for "xcore") Modeling -> **Xtext Complete SDK**, and Programming Languages -> **Xtend IDE** (search for "xtend").
 Click Next, accept the terms of the license agreement when asked. Wait for the end of installation.
-6.  Restart Eclipse to complete the installation.
+5.  Restart Eclipse to complete the installation.
 
 ## Import Preesm projects
 
@@ -79,7 +76,6 @@ Add the Preesm sources into Eclipse:
     * `org.preesm.ui`
     * `org.preesm.ui.pisdf`
     * `org.preesm.ui.scenario`
-    * `org.preesm.ui.sdf`
     * `org.preesm.ui.slam`
     * `org.preesm.workflow`
     * `...`
@@ -93,7 +89,7 @@ Add the Preesm sources into Eclipse:
     * `...`
     * `org.preesm.model.tests`
     * `org.preesm.ui.tests`
-* **There should be 24 selected projects.**
+* **There should be 23 selected projects.**
 5.  Click on **Finish**.
 
 ## Compilation of Preesm
@@ -122,7 +118,7 @@ A new Eclipse session is launched that behaves like the one obtained by Preesm u
 
 This section describes how to build and export the Eclipse Product of PREESM, i.e. the standalone executable of PREESM (as folder structure or Zip archive).
 
-This procedure requires Maven 3.9+ and JDK 21. If your operating system does not come with an appropriate version of Maven, it can be downloaded from [HERE](https://maven.apache.org/download.cgi). Installation instructions can be found [HERE](https://maven.apache.org/install.html).
+This procedure requires Maven 3.9+ and JDK 25. If your operating system does not come with an appropriate version of Maven, it can be downloaded from [HERE](https://maven.apache.org/download.cgi). Installation instructions can be found [HERE](https://maven.apache.org/install.html).
 The Maven executable needs to be in your PATH.
 
 **Note: Make sure your Eclipse client used for PREESM development is closed during Maven execution as the automatic build of Eclipse can conflict with Maven build.**
