@@ -15,7 +15,7 @@ Prerequisite:
 * [Parallelize an Application on a Multicore CPU](/tutos/parasobel)
 
 
-###### Tutorial created the 10.14.2013 by [K. Desnos](mailto:kdesnos@insa-rennes.fr)
+###### Last update the 02.12.2026 - Tutorial created the 10.14.2013 by [K. Desnos](mailto:kdesnos@insa-rennes.fr)
 
 ## Project setup
 
@@ -42,7 +42,7 @@ To add a first pipeline stage to the Sobel application in Preesm, follow the fol
 3.  Add dependencies between parameter width and the delay and between parameter height and the delay.
 4.  Click on the delay.
 5.  In the "Properties" view, set the "Delay" expression to "height*width".
-6.  Similarly, add a delay of "height/2*width/2" on the two edges linking the Read_YUV actor to the display actor.
+6.  Similarly, add a delay of "height/2*width/2" on the two edges linking the Read_YUV actor to the display actor after adding parameter dependencies.
 7.  Save the modified graph.
 8.  Run the "/Workflows/Codegen.workflow" on the "/Scenarios/4core.scenario".
 

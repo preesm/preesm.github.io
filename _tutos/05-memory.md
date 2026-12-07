@@ -17,7 +17,7 @@ Prerequisite:
 * [Tutorial Introduction](/tutos/intro)
 * [Parallelize an Application on a Multicore CPU](/tutos/parasobel)
 
-###### Tutorial created the 07.31.2013 by [K. Desnos](mailto:kdesnos@insa-rennes.fr)
+###### Last update the 07.12.2026 - Tutorial created the 07.31.2013 by [K. Desnos](mailto:kdesnos@insa-rennes.fr)
 
 ## Project setup
 
@@ -81,9 +81,9 @@ The analysis technique presented in [\[1\]](#references) can be used in Preesm t
 To evaluate the quality of a memory allocation, a task can be added to the workflow to derive the memory bounds and print them in the "Console". Follow this procedure to add a "Mem Bounds" task to the workflow:
 
 1.  Double-click on "/Workflows/Codegen.workflow" to open the workflow editor.
-2.  Click on "Task" in the palette (on the right side of the workflow editor), then click in the workflow to add a new Task.
+2.  Click on "Task" in the Palette (on the right side of the workflow editor), then click in the workflow to add a new Task.
 3.  In the "New Vertex" wizard, name the new task "Memory Bounds Estimator"
-4.  Click on 'Data transfer" in the palette and click successively on the "MEG Builder" and the newly created task.
+4.  Click on 'Data transfer" in the Palette and click successively on the "MEG Builder" and the newly created task.
 5.  Name all the new ports "MemEx".
 6.  Select the new task in the editor and open the "Properties" view.
 7.  In the "Basic" Tab, set the "plugin identifier" property to "org.ietr.preesm.memory.bounds.MemoryBoundsEstimator".
@@ -105,13 +105,13 @@ Using this analysis technique, it is thus possible to evaluate the quality of th
 As presented in [\[2\]](#references), the Memory Exclusion Graph (MEG) used in Preesm can be updated with scheduling information to remove exclusions between memory objects and make better allocations possible. To do so:
 
 1.  Double-click on "/Workflows/Codegen.workflow" to open the workflow editor.
-2.  Click on "Task" in the palette (on the right side of the workflow editor), then click in the workflow to add a new Task.
-3.  In the "New Vertex" wizard, name the new task "MEG Updater"
+2.  Click on "Task" in the Palette (on the right side of the workflow editor), then click in the workflow to add a new Task.
+3.  In the "New Vertex" wizard, name the new task "MEG Update"
 4.  Select the new task in the editor and open the "Properties" view.
 5.  In the "Basic" Tab, set the "plugin identifier" property to "org.ietr.preesm.memory.exclusiongraph.MemExUpdater".
 6.  Save the workflow before opening the "Task Variables" tab of the "Properties" of the new task.
 7.  Set the "Verbose" property to "True"
-8.  Set the values of all other properties to "False" to update the MEG with precedence information from the scheduled DAG. The "Update with MemObject lifetime" property can be used to update the MEG with precedence and timing information from the schedule. This option will produce a valid allocation only if the runtime of the actors is constant and identical to the one used by the scheduler. Small variations of the actors runtime may corrupt the memory allocation (see [\[2\]](#references)).
+8.  Set the values of all other properties to "False".
 9.  Copy the connection of the following figure in your workflow.
 10.  Save and run the workflow on the 4core.scenario.
 

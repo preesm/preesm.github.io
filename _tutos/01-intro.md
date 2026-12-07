@@ -6,7 +6,7 @@ toc: true
 
 Prerequisites: None
 
-###### Tutorial created the 04.24.2012 by [M. Pelcat](mailto:mpelcat@insa-rennes.fr)
+###### Last update the 02.12.2026 - Tutorial created the 04.24.2012 by [M. Pelcat](mailto:mpelcat@insa-rennes.fr)
 
 ## Install Preesm
 
@@ -21,7 +21,7 @@ A Tutorial Project can be found [here](/assets/tutos/intro/org.ietr.preesm.tutor
 3.  Click "Next"
 4.  Select "Select archive file", then "Browse..."
 5.  Select the zip archive you downloaded
-6.  Click "Next".
+6.  Click "Finish".
 
 Once these steps are completed, the unzipped project files can be accessed either from the "Package Explorer" view of Eclipse, or directly in the "Workspace" directory of eclipse (using your favorite browser).
 
@@ -35,7 +35,7 @@ CMake is used to generate C compilation projects for Microsoft Visual, Codeblock
 
 #### Linux
 
-On Ubuntu 16.04
+On Ubuntu 16.04 and above
 
 ```bash
 sudo apt-get install cmake cmake-curses-gui

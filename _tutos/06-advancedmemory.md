@@ -13,7 +13,7 @@ The following topics are covered in this tutorial:
 Prerequisite:
 * [Memory Footprint Reduction](/tutos/memory) Tutorial
 
-###### Tutorial created the 07.29.2014 by [K. Desnos](mailto:kdesnos@insa-rennes.fr)
+###### Last update the 07.12.2026 - Tutorial created the 07.29.2014 by [K. Desnos](mailto:kdesnos@insa-rennes.fr)
 
 ## Project setup
 
@@ -46,7 +46,7 @@ To create a new memory script and associate it to the Split actor, follow these 
 3.  Name the new file "split.bsh"
 4.  Double-click on "/Algo/top_display.diagram" to open the graph editor.
 5.  Select the "Split" actor in the editor.
-6.  In the Properties view, click the "Edit" button in the "Memory script" section.
+6.  In the Properties view, in the Actor tab, click the "Browse" button in the "Memory script" section.
 7.  In the wizard, select the "split.bsh" file and click OK.
 8.  Save "top_display.diagram".
 
@@ -87,7 +87,7 @@ Finally, two methods can be used to match ranges of bytes of two buffers b1 and 
     *   **int remoteStart**: start index in the remote buffer (in bytes).
     *   **int matchLength**: Number of bytes involved in the match.
 
-In the first methods, the data type of the tokens of the two buffers must be identical ```(b1.getTokenSize() == b2.getTokenSize())```, and all indexes and lengths are expressed as a number of tokens. In the second method, the two buffers can have different types since all indexes and lengths are expressed as a number of bytes.
+In the first method, the data type of the tokens of the two buffers must be identical ```(b1.getTokenSize() == b2.getTokenSize())```, and all indexes and lengths are expressed as a number of tokens. In the second method, the two buffers can have different types since all indexes and lengths are expressed as a number of bytes.
 
 ### Write a Memory Script
 
@@ -162,7 +162,7 @@ Open the log generated in "/Code/generated/log_memoryScripts.txt". For a better 
 
 ```
 # Memory scripts summary 
-- Independent match trees : 2 
+- Independent match trees : \*2\*
 - Total number of buffers in these trees: From 19 to 3 buffers.
 - Total size of these buffers: From 530112 to 316096 (40.37%).
 ```
@@ -257,7 +257,7 @@ As a result of the memory script execution, all input buffers of the implode act
 When the matches of the Split actor are applied, the buffer corresponding to the output port of this actor is divided into several parts that are merged separately into the input buffer. In such a case, the memory space corresponding to the output port of the Split actor consists of a non-contiguous memory space that can no longer be accessed with a regular pointer. If the "Verbose" property of the "Scripts" workflow task is set to "True", the following log entry will appear in the console during the workflow execution:
 
 ```
-XX:XX:XX Buffer explode_Split_output.input[107008] was divided and will be replaced by a NULL pointer in the generated code.
+13:57:00 Buffer explode_Split_output.input[107008] was divided and will be replaced by a NULL pointer in the generated code.
 ```
 
 A buffer can be divided and matched into non-contiguous ranges of bytes if an only if all actors accessing this buffer expect this division. An actor expects a buffer to be divided if it is associated to a memory script that matches several ranges of bytes of a buffer into non-contiguous remote ranges. In the sobel application, the buffer corresponding to the FIFO between the Split and explode actor fulfill this requirement. Additional requirements for a buffer to be divisible are presented in [\[2\]](#references).

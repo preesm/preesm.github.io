@@ -13,7 +13,7 @@ The following topics are covered in this tutorial:
 Prerequisite: 
 * [Tutorial Introduction](/tutos/intro)
 
-###### Last update the 2025.12.04 - Tutorial created the 07.31.2013 by [K. Desnos](mailto:kdesnos@insa-rennes.fr)
+###### Last update the 02.12.2026 - Tutorial created the 07.31.2013 by [K. Desnos](mailto:kdesnos@insa-rennes.fr)
 
 ## Initial project setup
 
@@ -45,9 +45,11 @@ The workflow execution generates intermediary dataflow graphs that can be found 
 
 ### Run the generated C Project
 
-To compile and run the generated C code, simply use the CMake project of the ```/Code/``` directory. We strongly advise you to generate the IDE projects and binaries in the ```/Code/bin``` directory so as not to mix the source code with OS/IDE specific files.  In the ```/Code/``` directory, batch scripts (\*.bat and \*.sh) are available to automatically create the appropriate folder and launch the CMake project generation for Windows users of Visual Studio 2022 (CMakeVS2022.bat) as well as for Linux GCC users (CMakeGCC.sh).
+To compile and run the generated C code, simply use the CMake project of the ```/Code``` directory. We strongly advise you to generate the IDE projects and binaries in the ```/Code/bin``` directory so as not to mix the source code with OS/IDE specific files. 
 
-The following figure shows how the running application should look like. At this point, the application does not do any "real" computation on the image. The performance figure displayed in frames per second (fps) in the console should be noted, as it will be an upper bound to the performance of the developed video processing application. Indeed, since you will now add new actors to the dataflow graph, the amount of computation will increase and the application performance will decrease.
+In the ```/Code/``` directory, batch scripts (\*.bat and \*.sh) are available to automatically create the appropriate ```/bin```  folder and launch the CMake project generation for Windows users of Visual Studio 2022 (CMakeVS2022.bat) as well as for Linux GCC users (CMakeGCC.sh).
+
+The following figure shows how the running application should look like when running the ```sobel``` file generated in the ```/Code/bin/make/Release``` directory. At this point, the application does not do any "real" computation on the image. The performance figure displayed in frames per second (fps) in the console should be noted, as it will be an upper bound to the performance of the developed video processing application. Indeed, since you will now add new actors to the dataflow graph, the amount of computation will increase and the application performance will decrease.
 
 ![](/assets/tutos/parasobel/originalapp.png)
 
@@ -103,7 +105,7 @@ Add a new Sobel actor to the application graph. To do so:
 12.  In the graph editor, select the fifo between actors "Read_YUV" and "Sobel".
 13.  In the "Properties" view, set the expressions associated to the source and target ports to: "height*width".
 14.  Repeat the last two steps for the fifo between actors "Sobel" and "display".
-15.  Drag-and-drop the "sobel.h" file from the "Project Explorer" on the "Sobel" actor in the graph.
+15.  Drag-and-drop the "sobel.h" file from the "Project Explorer" on the "Sobel" actor in the graph (press F5 when in the Project Explorer to refresh it if the files are not showing properly).
 16.  In the dialog, choose a prototype for the loop function (the function called at each execution of the sobel actor), select the only one proposed (named sobel).
 17.  When asked to select an init function, click "Cancel". (this function is optional and in the case of the sobel actor, unnecessary).
 18.  Save the diagram.
@@ -182,7 +184,7 @@ In addition to the "input" and "output" pointers, those two actors receive 3 par
 *   **width and height**: the dimensions of the sliced image
 *   **nbSlice**: the number of slices created/assembled by the actors. It is the developper responsibility to ensure that height is a multiple of nbSlice.
 
-The C and header files corresponding to the Split and Merge actors can be downloaded \[[here](/assets/tutos/parasobel/splitMerge_sources.zip)]. Uncompress them in the "include" and "src" directories of your project.
+The C and header files corresponding to the Split and Merge actors can be downloaded [here](/assets/tutos/parasobel/splitMerge_sources.zip)]. Uncompress them in the "include" and "src" directories of your project.
 
 ### Preesm parameterizable parallel implementation
 

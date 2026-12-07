@@ -31,6 +31,7 @@ In order to get access to the Performance Monitor Counters (PMCs) existing in th
 3.  Go to papi/src (```cd papi/src```)
 4.  Run ```./configure```
 5.  Run ```make```
+    - If an "assignment discards ‘const’ qualifier from pointer target type" error appears, then run ```sed -i '/p = strpbrk(event, PFMLIB_EVENT_DELIM);/{N;s/p = strpbrk(event, PFMLIB_EVENT_DELIM);\n[[:space:]]*if (p)/if (strpbrk(event, PFMLIB_EVENT_DELIM))/}' libpfm4/lib/pfmlib_common.c```, ```make clean``` and ```make``` again.
 6.  Run ```make fulltest``` -> This will run the testing part of PAPI (it may take a while)
     - Please, if several errors appear, check **Issue 1** at the Papify troubleshooting section at the end of this tutorial before continuing
 8.  Run ```sudo make install-all``` -> This will install the library as a system library
@@ -38,7 +39,7 @@ In order to get access to the Performance Monitor Counters (PMCs) existing in th
 
 ### Papify installation
 
-To include Papify in the project, there are two options. The first one is the starting project with all the changes included while the second explians, step by step, all the required changes to work with both PAPI and Papify:
+To include Papify in the project, there are two options. The first one is the starting project with all the changes included while the second explains, step by step, all the required changes to work with both PAPI and Papify:
 
 
 - (1) The starting project with all the changes included is available [\[here\]](/assets/tutos/papify/org.ietr.preesm.sobel_PapifyTutorial.zip).
